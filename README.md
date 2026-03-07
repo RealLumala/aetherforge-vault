@@ -1,9 +1,16 @@
-# aetherforge-vault
+# AetherForge Vault
 
-Core Concept
-AetherForge Vault is a CRE-orchestrated, compliant fiat-to-stablecoin on-ramp that turns offchain bank deposit proofs into secure, cross-chain stablecoin mints. It only mints when:Reserves are verifiably backed (via Chainlink Proof of Reserve / Secure Mint).
-User passes automated compliance (via Chainlink Automated Compliance Engine — ACE).
-Tokens are delivered cross-chain to the user via CCIP (burn-and-mint style for native feel).
+Tagline: "Mint Stability from Verified Reality"
 
-For redemption/burn: Triggered by user request → verify holdings → burn onchain → signal offchain payout (or simulate).
+## Overview
+Automated stablecoin mint/burn with real-world triggers using Chainlink CRE, PoR, ACE, CCIP.
 
+## Setup
+1. Clone and setup env.
+2. Deploy contracts per DEPLOYMENT_GUIDE.md.
+3. Simulate workflow.
+
+## Testing
+- PoR success: Use http_trigger_payload.json
+- PoR fail: Set amount > reserves in mock-por-response.json
+- ACE blacklist: Add address to policy and test.
