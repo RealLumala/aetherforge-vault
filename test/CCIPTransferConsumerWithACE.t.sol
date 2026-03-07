@@ -2,9 +2,9 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
-import "../contracts/CCIPTransferConsumerWithACE.sol";
-import "../contracts/StablecoinERC20.sol";
-import "../contracts/policies/AddressBlacklistPolicy.sol";
+import "../src/CCIPTransferConsumerWithACE.sol";
+import "../src/StablecoinERC20.sol";
+import "../src/policies/AddressBlacklistPolicy.sol";
 
 contract CCIPTransferConsumerWithACETest is Test {
     StablecoinERC20 token;

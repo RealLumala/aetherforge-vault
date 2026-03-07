@@ -2,7 +2,7 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
-import "../contracts/StablecoinERC20.sol";
+import "../src/StablecoinERC20.sol";
 
 contract StablecoinERC20Test is Test {
     StablecoinERC20 token;

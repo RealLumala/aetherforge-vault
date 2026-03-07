@@ -2,9 +2,9 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
-import "../contracts/MintingConsumerWithACE.sol";
-import "../contracts/StablecoinERC20.sol";
-import "../contracts/policies/AddressBlacklistPolicy.sol";
+import "../src/MintingConsumerWithACE.sol";
+import "../src/StablecoinERC20.sol";
+import "../src/policies/AddressBlacklistPolicy.sol";
 
 contract MintingConsumerWithACETest is Test {
     StablecoinERC20 token;
