@@ -1,0 +1,33 @@
+name: aetherforge-vault-workflow
+version: 1.0.0
+triggers:
+  - name: httpTrigger
+    type: http
+    method: POST
+    path: /
+steps:
+  - name: porValidation
+    action: http.get
+    url: "{{ config.porApiUrl }}"
+    output: reserves
+  - name: validateReserves
+    action: custom.js
+    code: |
+      if (parseFloat(input.amount) > reserves.reservesUSD) throw new Error('Insufficient reserves');
+  - name: aceCheck
+    action: onchain.call
+    contract: "{{ config.sepolia.policyEngineAddress }}"
+    function: evaluatePolicy  # Pseudo; actual via consumer
+  - name: mint
+    action: onchain.call
+    contract: "{{ config.sepolia.mintingConsumerAddress }}"
+    function: mint(address,uint256)
+    args:
+      - "{{ input.account }}"
+      - "{{ input.amount }}"
+  - name: ccipTransfer
+    action: ccip.send
+    destinationChain: "{{ config.fuji.chainSelector }}"
+    receiver: "{{ input.receiver }}"
+    token: "{{ config.sepolia.stablecoinAddress }}"
+    amount: "{{ input.amount }}"
